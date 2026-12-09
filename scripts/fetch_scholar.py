@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -16,14 +17,15 @@ def fetch_via_scraperapi(scholar_id: str, api_key: str) -> dict:
     params = urllib.parse.urlencode({
         "api_key": api_key,
         "url": target_url,
+        "country_code": "us",
+        "premium": "true",
     })
-    api_url = f"https://api.scraperapi.com/?{params}"
+    api_url = f"https://api.scraperapi.com?{params}"
     req = urllib.request.Request(api_url, headers={"User-Agent": "github-actions-scholar-sync"})
 
-    with urllib.request.urlopen(req, timeout=45) as resp:
+    with urllib.request.urlopen(req, timeout=75) as resp:
         html_text = resp.read().decode("utf-8", errors="replace")
 
-    # Google Scholar 统计表顺序：总被引、近5年被引、总H指数、近5年H指数...
     nums = re.findall(r'class=["\']gsc_rsb_std["\'][^>]*>\s*([\d,]+)\s*<', html_text)
     if len(nums) < 3:
         raise RuntimeError("Could not locate gsc_rsb_std metrics in ScraperAPI HTML response.")
@@ -45,6 +47,10 @@ def main() -> None:
 
     try:
         new_stats = fetch_via_scraperapi(SCHOLAR_ID, SCRAPERAPI_KEY)
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")[:300]
+        print(f"Skipping update (HTTP {exc.code}): {body}")
+        return
     except Exception as exc:
         print(f"Skipping update (ScraperAPI fetch failed): {exc}")
         return
