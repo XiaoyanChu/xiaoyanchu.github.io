@@ -1,37 +1,52 @@
 import json
 import os
+import re
+import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from scholarly import scholarly
-
 SCHOLAR_ID = os.environ.get("SCHOLAR_ID", "JpvPUK4AAAAJ")
+SCRAPERAPI_KEY = os.environ.get("SCRAPERAPI_KEY", "").strip()
 STATS_PATH = Path(__file__).resolve().parent.parent / "data" / "stats.json"
 
 
-def fetch_via_scholarly(scholar_id: str) -> dict:
-    author = scholarly.search_author_id(scholar_id)
-    author = scholarly.fill(author, sections=["indices"])
+def fetch_via_scraperapi(scholar_id: str, api_key: str) -> dict:
+    target_url = f"https://scholar.google.com/citations?user={scholar_id}&hl=en"
+    params = urllib.parse.urlencode({
+        "api_key": api_key,
+        "url": target_url,
+    })
+    api_url = f"https://api.scraperapi.com/?{params}"
+    req = urllib.request.Request(api_url, headers={"User-Agent": "github-actions-scholar-sync"})
 
-    citations = author.get("citedby")
-    h_index = author.get("hindex")
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        html_text = resp.read().decode("utf-8", errors="replace")
 
-    if citations is None or h_index is None:
-        raise RuntimeError("Missing citedby or hindex in scholarly response.")
+    # Google Scholar 统计表顺序：总被引、近5年被引、总H指数、近5年H指数...
+    nums = re.findall(r'class=["\']gsc_rsb_std["\'][^>]*>\s*([\d,]+)\s*<', html_text)
+    if len(nums) < 3:
+        raise RuntimeError("Could not locate gsc_rsb_std metrics in ScraperAPI HTML response.")
+
+    citations = int(nums[0].replace(",", ""))
+    h_index = int(nums[2].replace(",", ""))
 
     return {
-        "citations": f"{int(citations)}+",
-        "hIndex": int(h_index),
+        "citations": f"{citations}+",
+        "hIndex": h_index,
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
     }
 
 
 def main() -> None:
+    if not SCRAPERAPI_KEY:
+        print("SCRAPERAPI_KEY is not set; skipping Google Scholar sync.")
+        return
+
     try:
-        new_stats = fetch_via_scholarly(SCHOLAR_ID)
+        new_stats = fetch_via_scraperapi(SCHOLAR_ID, SCRAPERAPI_KEY)
     except Exception as exc:
-        # 云端 IP 偶尔会触发 Google 验证码，失败时保留现有 stats.json，避免工作流报错
-        print(f"Skipping update (Google Scholar fetch failed): {exc}")
+        print(f"Skipping update (ScraperAPI fetch failed): {exc}")
         return
 
     STATS_PATH.parent.mkdir(parents=True, exist_ok=True)

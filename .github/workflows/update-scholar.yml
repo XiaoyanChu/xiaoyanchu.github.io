@@ -21,11 +21,9 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install scholarly
-        run: pip install --no-cache-dir scholarly "bibtexparser<2"
-
-      - name: Fetch Google Scholar metrics
+      - name: Fetch Google Scholar metrics via ScraperAPI
         env:
+          SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
           SCHOLAR_ID: JpvPUK4AAAAJ
         run: python scripts/fetch_scholar.py
 
