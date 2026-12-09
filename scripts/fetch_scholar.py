@@ -13,14 +13,11 @@ SCHOLAR_ID = os.environ.get("SCHOLAR_ID", "JpvPUK4AAAAJ").strip()
 SCRAPERAPI_KEY = os.environ.get("SCRAPERAPI_KEY", "").strip()
 STATS_PATH = Path(__file__).resolve().parent.parent / "data" / "stats.json"
 
-# 依次尝试的 ScraperAPI 参数组合（从便宜到贵）
-# 注意：premium / ultra_premium 消耗的 API credits 更多，免费额度可能不支持
+# 依次尝试的 ScraperAPI 参数组合：render 已验证有效，放在第一位
 ATTEMPTS = [
-    {"name": "basic", "extra": {}},
-    {"name": "us-basic", "extra": {"country_code": "us"}},
-    {"name": "premium", "extra": {"premium": "true"}},
     {"name": "render", "extra": {"render": "true"}},
-    {"name": "ultra_premium", "extra": {"ultra_premium": "true"}},
+    {"name": "render-us", "extra": {"render": "true", "country_code": "us"}},
+    {"name": "premium", "extra": {"premium": "true"}},
 ]
 RETRIES_PER_ATTEMPT = 2
 TIMEOUT = 90
@@ -29,7 +26,7 @@ TIMEOUT = 90
 def build_target_url(scholar_id: str) -> str:
     return (
         "https://scholar.google.com/citations"
-        f"?user={scholar_id}&hl=en&cstart=0&pagesize=20"
+        f"?user={scholar_id}&hl=en&cstart=0&pagesize=1"
     )
 
 
@@ -74,7 +71,7 @@ def fetch_stats(scholar_id: str, api_key: str) -> dict:
                 citations, h_index = parse_metrics(html_text)
                 print(f"{label} success: citations={citations}, hIndex={h_index}")
                 return {
-                    "citations": f"{citations}+",
+                    "citations": citations,
                     "hIndex": h_index,
                     "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                 }
@@ -95,14 +92,32 @@ def fetch_stats(scholar_id: str, api_key: str) -> dict:
     raise RuntimeError("All ScraperAPI attempts failed:\n" + "\n".join(errors))
 
 
+def sanity_check(new_stats: dict) -> None:
+    """被引数理论上只增不减，若新值比旧值小，说明可能解析错误，拒绝覆盖。"""
+    if not STATS_PATH.exists():
+        return
+    try:
+        old = json.loads(STATS_PATH.read_text(encoding="utf-8"))
+        old_c = int(str(old.get("citations", "0")).rstrip("+").replace(",", ""))
+    except Exception:
+        return  # 旧文件读不了就不检查
+    if new_stats["citations"] < old_c:
+        raise RuntimeError(
+            f"New citations {new_stats['citations']} < old {old_c}, refusing to overwrite."
+        )
+
+
 def main() -> None:
     if not SCRAPERAPI_KEY:
-        print("SCRAPERAPI_KEY is not set. Check repo Settings -> Secrets and variables -> Actions.",
-              file=sys.stderr)
+        print(
+            "SCRAPERAPI_KEY is not set. Check repo Settings -> Secrets and variables -> Actions.",
+            file=sys.stderr,
+        )
         sys.exit(1)
 
     try:
         new_stats = fetch_stats(SCHOLAR_ID, SCRAPERAPI_KEY)
+        sanity_check(new_stats)
     except Exception as exc:
         print(f"Update failed: {exc}", file=sys.stderr)
         sys.exit(1)  # 让工作流显示红色失败，GitHub 会发邮件通知
