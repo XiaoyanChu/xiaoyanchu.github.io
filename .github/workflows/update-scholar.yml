@@ -22,7 +22,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install scholarly
-        run: pip install --no-cache-dir scholarly
+        run: pip install --no-cache-dir scholarly "bibtexparser<2"
 
       - name: Fetch Google Scholar metrics
         env:
