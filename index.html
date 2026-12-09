@@ -4,28 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>楚肖燕 Xiaoyan Chu - GenAI in Education Researcher</title>
+    <meta name="description" content="楚肖燕 Xiaoyan Chu，浙江大学教育技术学博士。研究聚焦AI赋能教师教育、人机协同学习、高阶思维培养与沉浸式学习环境，发表论文29篇，其中第一作者/通讯作者CSSCI/SSCI/EI论文12篇。">
+    <meta name="author" content="Xiaoyan Chu">
+    <meta name="theme-color" content="#faf8f4">
+    <link rel="canonical" href="https://xiaoyanchu.github.io/">
+
+    <!-- Open Graph / 社交分享预览 -->
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://xiaoyanchu.github.io/">
+    <meta property="og:title" content="楚肖燕 Xiaoyan Chu | GenAI in Education Researcher">
+    <meta property="og:description" content="浙江大学教育技术学博士。研究聚焦AI赋能教师教育、人机协同学习、高阶思维培养与沉浸式学习环境。">
     <meta property="og:image" content="https://xiaoyanchu.github.io/images/og-cover.png">
-    <meta name="description" content="楚肖燕的学术主页，浙江大学教育技术学博士，聚焦人工智能教育应用、人机协同学习、沉浸式学习环境研究">
+    <meta property="og:image:width" content="891">
+    <meta property="og:image:height" content="837">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Xiaoyan Chu | GenAI in Education Researcher">
+    <meta name="twitter:description" content="PhD in Educational Technology, Zhejiang University. AI-empowered teacher education, human-AI collaborative learning, higher-order thinking.">
+    <meta name="twitter:image" content="https://xiaoyanchu.github.io/images/og-cover.png">
+
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 标题：思源宋体；正文：思源黑体（CJK）＋ Inter（拉丁字符、数字） -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="css/style.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
     <!-- ============================================
-         📝 内容快速修改导航（Ctrl+F 搜索标记）
-         个人信息    → [EDIT-PROFILE]
-         数据统计    → [EDIT-STATS]
-         研究版图    → [EDIT-RESEARCH]
-         合作机构    → [EDIT-INSTITUTIONS]
-         最新动态    → [EDIT-NEWS]
-         论文列表    → [EDIT-PUBLICATIONS]
-         荣誉奖励    → [EDIT-HONORS]
-         学术服务    → [EDIT-SERVICE]
-         ============================================ -->
+         📝 内容维护说明
+         日常增删改动态、论文、荣誉、学术服务、合作机构、统计基数：
+         → 直接编辑 data/content.js 即可（中英文一次维护）
 
-    <div class="bg-animation"></div>
+         🔔 入职南大后的修改清单（暂时都不用动）：
+         1. 侧栏：取消 [EDIT-AFFIL] 处的注释，加上"南京大学教育研究院 · 博士后"，
+            并把原来的浙大那一行删掉或改成"博士毕业于浙江大学"
+         2. 主题色：css/style.css 顶部把 4 个色值换成备选的南大紫
+         3. 地图：js/map.js 里加一行南京大学，并把浙大改成 type: 'partner'
+         4. 机构列表：data/content.js 里更新 institutions.current
+         5. 页脚：改最后的 footer 两行文字
+         ============================================ -->
 
     <!-- 灯箱 -->
     <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
@@ -33,739 +54,291 @@
         <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
     </div>
 
-    <header>
-        <div class="logo">Xiaoyan Chu</div>
-        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
-            <span></span><span></span><span></span>
-        </button>
-        <div class="header-nav" id="headerNav">
-            <nav>
-                <a href="#about" class="lang-zh">关于</a>
-                <a href="#about" class="lang-en lang-hidden">About</a>
-                <a href="#research" class="lang-zh">研究</a>
-                <a href="#research" class="lang-en lang-hidden">Research</a>
-                <a href="#publications" class="lang-zh">成果</a>
-                <a href="#publications" class="lang-en lang-hidden">Publications</a>
-                <a href="#skills" class="lang-zh">方法</a>
-                <a href="#skills" class="lang-en lang-hidden">Methods</a>
-                <a href="#network" class="lang-zh">合作网络</a>
-                <a href="#network" class="lang-en lang-hidden">Network</a>
-                <a href="#references" class="lang-zh" style="display: none;">推荐人</a>
-                <a href="#references" class="lang-en lang-hidden">References</a>
-            </nav>
-            <button class="lang-switch" onclick="toggleLanguage()">
+    <!-- ============ 顶部导航栏 ============ -->
+    <header class="topbar" id="topbar">
+        <nav class="topbar-nav">
+            <a href="#about"><span class="lang-zh">关于</span><span class="lang-en lang-hidden">About</span></a>
+            <a href="#news"><span class="lang-zh">动态</span><span class="lang-en lang-hidden">News</span></a>
+            <a href="#publications"><span class="lang-zh">成果</span><span class="lang-en lang-hidden">Publications</span></a>
+            <a href="#skills"><span class="lang-zh">方法与荣誉</span><span class="lang-en lang-hidden">Methods &amp; Honors</span></a>
+            <a href="#network"><span class="lang-zh">合作网络</span><span class="lang-en lang-hidden">Network</span></a>
+        </nav>
+        <div class="topbar-actions">
+            <button class="lang-switch" type="button" onclick="toggleLanguage()">
                 <span class="lang-zh">EN</span>
                 <span class="lang-en lang-hidden">中文</span>
             </button>
-            <a href="files/CV_XiaoyanChu.pdf" class="cv-download" download style="display: none;">
-                <span class="lang-zh">📄 下载简历</span>
-                <span class="lang-en lang-hidden">📄 Download CV</span>
-            </a>
         </div>
     </header>
 
-    <!-- [EDIT-PROFILE] 个人介绍 -->
-    <section class="hero" id="about">
-        <div class="hero-content">
-            <h1>
-                <span class="lang-zh">楚肖燕</span>
-                <span class="lang-en lang-hidden">Xiaoyan Chu</span>
-            </h1>
-            <p class="subtitle">
-                <span class="lang-zh">博士 | 教育技术学</span>
-                <span class="lang-en lang-hidden">PhD | Educational Technology</span>
-            </p>
-            <p class="tagline">
-                <span class="lang-zh">探索生成式AI如何重塑教育的未来</span>
-                <span class="lang-en lang-hidden">Exploring how GenAI reshapes the future of education</span>
-            </p>
-            <div class="motto">
-                "用教育给技术以温度，<br>
-                用技术给教育以未来。"<br>
-                "Infusing technology with the warmth of education,<br>
-                and imbuing education with the promise of tomorrow through technology."
-            </div>
-            <p class="hero-bio lang-zh">
-                我是浙江大学教育技术学博士，<strong>基于学习科学视角，聚焦人工智能赋能教与学、人机协同学习、沉浸式学习环境研究</strong>。在 <em>Humanities &amp; Social Sciences Communications</em>、<em>Educational Technology Research and Development</em>、《华东师范大学学报（教育科学版）》、《电化教育研究》等刊物发表论文27篇，其中<strong>第一作者/通讯作者发表（录用）CSSCI/SSCI/EI论文10篇</strong>。成果获人大复印资料全文转载、ESI高被引收录，英文成果被引3000余次，H-index为10；中文成果下载量逾38000次，被引超530次。
-            </p>
-            <p class="hero-bio lang-en lang-hidden">
-                I am a PhD in Educational Technology at Zhejiang University. Grounded in the<strong> learning sciences</strong> perspective, my research focuses on <strong>AI-empowered teaching and learning, Human-AI collaborative learning, and immersive learning environments</strong>. I have published 27 papers in venues including <em>Humanities &amp; Social Sciences Communications</em>, <em>Educational Technology Research and Development</em>, and leading Chinese journals, <strong>with 10 SSCI/CSSCI/EI papers as first or corresponding author</strong>. My English publications have received 3,000+ citations (H-index: 10), including an ESI Highly Cited Paper. Chinese works have been downloaded 38,000+ times with 530+ citations.
-            </p>
-            <div class="social-links">
-                <a href="mailto:xiaoyanchu@zju.edu.cn">📧 Email</a>
-                <a href="https://scholar.google.com/citations?user=JpvPUK4AAAAJ" target="_blank">🎓 Google Scholar</a>
-                <a href="https://www.researchgate.net/profile/Xiaoyan-Chu-2" target="_blank">📚 ResearchGate</a>
-                <a href="https://orcid.org/0000-0001-9974-4066" target="_blank">🔗 ORCID</a>
-                <a href="https://twitter.com/xiaoyan_chu" target="_blank">🐦 Twitter</a>
-                <a href="https://www.linkedin.com/in/xiaoyan-chu-7b49632a4/" target="_blank">💼 LinkedIn</a>
-            </div>
-        </div>
-        <div class="hero-image">
-            <img src="images/ProfileImage.jpg" alt="Xiaoyan Chu">
-        </div>
-    </section>
-
-    <!-- [EDIT-STATS] 数据统计 -->
-    <section class="stats-section">
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-number">3000+</div>
-                <div class="stat-label lang-zh">英文引用次数</div>
-                <div class="stat-label lang-en lang-hidden">English Citations</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">10</div>
-                <div class="stat-label">H-Index</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">20+</div>
-                <div class="stat-label lang-zh">发表论文总数</div>
-                <div class="stat-label lang-en lang-hidden">Total Publications</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">Top 5%</div>
-                <div class="stat-label lang-zh">CNKI高被引学者</div>
-                <div class="stat-label lang-en lang-hidden">CNKI Highly Cited</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- [EDIT-NEWS] 最新动态 -->
-    <!-- 添加新动态：复制一个 news-item 放在最上面 -->
-    <section class="news-section" id="news">
-        <h2 class="section-title">
-            <span class="lang-zh">最新动态</span>
-            <span class="lang-en lang-hidden">Latest News</span>
-        </h2>
-        <div class="news-list">
-            <div class="news-item">
-                <div class="news-date">2026.03</div>
-                <div class="news-content lang-zh">🎉 获得浙江大学研究生毕业生奖学金<strong>（全院1名）</strong></div>
-                <div class="news-content lang-en lang-hidden">🎉 Awarded the ZJU Graduate Scholarship upon Graduation</div>
-            </div>
-            <div class="news-item">
-                <div class="news-date">2025.07</div>
-                <div class="news-content lang-zh">🎉 获得2025年浙江大学争创优秀博士学位论文项目资助<strong>（全院1名）</strong></div>
-                <div class="news-content lang-en lang-hidden">🎉 Awarded the 2025 Zhejiang University Funding for Outstanding Doctoral Dissertation Initiative</div>
-            </div>
-            <div class="news-item">
-                <div class="news-date">2025.01</div>
-                <div class="news-content lang-zh">🎉 入选浙江大学博士生"求是新星计划"培养项目<strong>（全院3名）</strong></div>
-                <div class="news-content lang-en lang-hidden">🎉 Selected for the Qiushi Rising Star Training Program for PhD Students, Zhejiang University</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- [EDIT-RESEARCH] 研究版图 -->
-    <!-- 标签：tag-published绿/已发表 tag-accepted黄/录用 tag-revision橙/返修 tag-review灰/审稿中 tag-conference蓝/会议 -->
-    <section class="research-section" id="research">
-        <h2 class="section-title">
-            <span class="lang-zh">研究版图</span>
-            <span class="lang-en lang-hidden">Research Portfolio</span>
-        </h2>
-        <div class="research-grid">
-
-            <div class="research-card">
-                <div class="research-card-header" onclick="toggleResearch('r1')">
-                    <div class="research-number">01</div>
-                    <div class="research-header-text">
-                        <div class="research-title-zh">AI赋能教师教育</div>
-                        <div class="research-title-en lang-en lang-hidden">AI-Empowered Teacher Education</div>
-                    </div>
-                    <div class="research-toggle" id="r1-toggle">▼</div>
-                </div>
-                <div class="research-card-body" id="r1">
-                    <div class="research-card-inner">
-                        <p class="research-desc-zh lang-zh">聚焦职前教师培养，将SQD2框架与AI多智能体系统结合，探究<strong>设计思维</strong>的发展路径；构建师生机三元协同课堂，提升职前教师<strong>AI素养</strong>；研究拟人化智能体对职前教师学习效果与学习动机的影响机制。</p>
-                        <p class="research-desc-en lang-en lang-hidden">Focusing on pre-service teacher development, this line integrates the SQD2 framework with multi-agent AI systems to examine <strong>design thinking</strong> trajectories; constructs a teacher-student-AI triadic collaborative classroom to enhance pre-service teachers' <strong>AI literacy</strong>; and investigates how anthropomorphic agents influence pre-service teachers' learning outcomes and motivation.</p>
-                        <div class="research-images">
-                            <img class="research-img" src="images/research/Topic1-1.png" alt="AI Teacher Education 1" onclick="openLightbox(this.src)" style="max-width:80%;margin:0 auto;">
-                            <img class="research-img" src="images/research/Topic1-2.png" alt="AI Teacher Education 2" onclick="openLightbox(this.src)" style="max-width:90%;margin:0 auto;">
-                        </div>
-                        <div class="research-tags">
-                            <span class="tag tag-review">⚪ SSCI Q1 · Under Review ×2</span>
-                            <span class="tag tag-review">⚪ CSSCI · Under Review ×1</span>
-                        </div>
-                    </div>
+    <div class="layout">
+        <!-- ============ 左侧信息栏（头像 / 头衔 / 单位 / 社交） ============ -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <!-- 照片缺失时这里会显示「楚」字，不会出现破图 -->
+                <img class="sidebar-avatar" src="images/ProfileImage.jpg" alt="楚" aria-hidden="true">
+                <div class="sidebar-id">
+                    <h1 class="sidebar-name">
+                        <span class="lang-zh">楚肖燕</span>
+                        <span class="lang-en lang-hidden">Xiaoyan Chu</span>
+                    </h1>
+                    <p class="sidebar-title">
+                        <span class="lang-zh">博士 · 教育技术学</span>
+                        <span class="lang-en lang-hidden">PhD · Educational Technology</span>
+                    </p>
+                    <!-- [EDIT-AFFIL] 当前单位（入职南大后见页面顶部清单） -->
+                    <p class="sidebar-affil">
+                        <span class="lang-zh">浙江大学教育学院</span>
+                        <span class="lang-en lang-hidden">College of Education, Zhejiang University</span>
+                    </p>
+                    <!--
+                    <p class="sidebar-affil">
+                        <span class="lang-zh">南京大学教育研究院 · 博士后</span>
+                        <span class="lang-en lang-hidden">Postdoctoral Fellow, Institute of Education, Nanjing University</span>
+                    </p>
+                    -->
                 </div>
             </div>
 
-            <div class="research-card">
-                <div class="research-card-header" onclick="toggleResearch('r2')">
-                    <div class="research-number">02</div>
-                    <div class="research-header-text">
-                        <div class="research-title-zh">神经生理技术在学习中的应用</div>
-                        <div class="research-title-en lang-en lang-hidden">Neurophysiological Methods in Learning Research</div>
-                    </div>
-                    <div class="research-toggle" id="r2-toggle">▼</div>
+            <!-- 学术主页链接与邮箱展示 -->
+            <div class="sidebar-icons">
+                <!-- [EDIT-EMAIL] 仅展示邮箱地址并支持点击复制（不使用 mailto:）；请替换为你的真实邮箱 -->
+                <div class="sidebar-email" id="sidebar-email" data-email="your.email@zju.edu.cn" title="点击复制邮箱" data-title-zh="点击复制邮箱" data-title-en="Click to copy email">
+                    <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M3.5 6.5 12 13l8.5-6.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="sidebar-email-text">your.email@zju.edu.cn</span>
+                    <span class="sidebar-email-copied" aria-live="polite"></span>
                 </div>
-                <div class="research-card-body" id="r2">
-                    <div class="research-card-inner">
-                        <p class="research-desc-zh lang-zh">基于便携式<strong>EEG脑电</strong>技术，探究人机协同学习过程中学习者不同脑区的激活模式与认知投入（engagement），从神经生理层面验证学习是否真正发生，为人机交互设计提供客观依据。</p>
-                        <p class="research-desc-en lang-en lang-hidden">Leveraging portable <strong>EEG</strong> technology to examine learners' regional brain activation and cognitive engagement during human-AI collaboration, providing neurophysiological evidence of whether deep learning actually occurs and informing the design of human-AI interaction.</p>
-                        <div class="research-images">
-                            <img class="research-img" src="images/research/Topic2-1.png" alt="EEG Research" onclick="openLightbox(this.src)">
-                        </div>
-                        <div class="research-tags">
-                            <span class="tag tag-accepted">🟡 CSSCI · Accepted</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
-            <div class="research-card">
-                <div class="research-card-header" onclick="toggleResearch('r3')">
-                    <div class="research-number">03</div>
-                    <div class="research-header-text">
-                        <div class="research-title-zh">学习者高阶思维培养</div>
-                        <div class="research-title-en lang-en lang-hidden">Higher-Order Thinking Development</div>
-                    </div>
-                    <div class="research-toggle" id="r3-toggle">▼</div>
-                </div>
-                <div class="research-card-body" id="r3">
-                    <div class="research-card-inner">
-                        <p class="research-desc-zh lang-zh">系统探究GenAI如何促进学习者高阶思维发展。通过双LLM设置认知冲突、多智能体支持协同学习、拟人化智能体的社会存在与信任机制，以及<strong>科学教育</strong>场景下<strong>批判性思维与AI伦理素养</strong>的作用路径，构建GenAI赋能高阶思维的理论框架；同时基于PISA 2022大规模数据，以fsQCA方法揭示ICT促进<strong>创造性思维</strong>的组态配置路径。</p>
-                        <p class="research-desc-en lang-en lang-hidden">Systematically investigating how GenAI fosters higher-order thinking. Studies span cognitive conflict via dual-LLM design, multi-agent collaborative learning, anthropomorphic agents' social presence and trust mechanisms, and pathways from critical thinking to AI ethics literacy in <strong>science education</strong>. Complemented by an fsQCA analysis of PISA 2022 data revealing configurational pathways through which ICT promotes <strong>creative thinking</strong>.</p>
-                        <div class="research-images">
-                            <img class="research-img" src="images/research/Topic3-1.png" alt="Higher-Order Thinking" onclick="openLightbox(this.src)" style="max-width:90%;margin:0 auto;">
-                        </div>
-                        <div class="research-papers">
-                            <a class="research-paper-link" href="https://doi.org/10.1080/10494820.2025.2601294" target="_blank">
-                                <span class="research-paper-icon">📄</span>
-                                <span>Chu &amp; Li (2025) — Dual-LLM Agent &amp; Critical Thinking · <em>Interactive Learning Environments</em> · SSCI Q1</span>
-                            </a>
-                            <a class="research-paper-link" href="https://www.sciencedirect.com/science/article/pii/S0883035525000011" target="_blank">
-                                <span class="research-paper-icon">📄</span>
-                                <span>Chu* (2025) — ICT &amp; Creative Thinking, fsQCA · <em>International Journal of Educational Research</em> · SSCI Q1</span>
-                            </a>
-                        </div>
-                        <div class="research-tags">
-                            <span class="tag tag-published">🟢 SSCI Q1 · Published ×3</span>
-                            <span class="tag tag-revision">🟠 SSCI Q1 · Under Revision ×1</span>
-                            <span class="tag tag-review">⚪ SSCI Q1 · Under Review ×1</span>
-                            <span class="tag tag-conference">🔵 GCCCE 2026 会议 · 香港中文大学</span>
-                        </div>
-                    </div>
-                </div>
+                <a href="https://scholar.google.com/citations?user=JpvPUK4AAAAJ" target="_blank" rel="noopener" title="Google Scholar">
+                    <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 1.5 8.7 12 14.4l10.5-5.7L12 3Zm0 8.4L4.3 7.2 12 3l0 0" fill="currentColor"/><path d="M12 3v11.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M6 10.6v4.2c0 1.6 2.7 2.9 6 2.9s6-1.3 6-2.9v-4.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M19.6 10.2v5.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/><circle cx="19.6" cy="17.6" r="1.3" fill="currentColor"/></svg>
+                    <span>Google Scholar</span>
+                </a>
+                <a href="https://www.researchgate.net/profile/Xiaoyan-Chu-2" target="_blank" rel="noopener" title="ResearchGate">
+                    <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6.2h5.7c2.9 0 4.7 1.4 4.7 3.9 0 1.9-1.1 3.2-2.9 3.7l3.7 5.1" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6.2v12.7" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg>
+                    <span>ResearchGate</span>
+                </a>
+                <a href="https://orcid.org/0000-0001-9974-4066" target="_blank" rel="noopener" title="ORCID">
+                    <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.4" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8.1 8.6v7.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.1" cy="6.6" r="1.15" fill="currentColor"/><path d="M11.6 8.6v7.2M11.6 11.2c.5-1.8 1.9-2.7 3.5-2.7 1.6 0 2.6 1.1 2.6 3v4.3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+                    <span>ORCID</span>
+                </a>
+                <a href="https://twitter.com/xiaoyan_chu" target="_blank" rel="noopener" title="Twitter / X">
+                    <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.6 3.6h4.6l4.5 6.1 5.1-6.1h2.6l-6.4 7.5 6.9 9.3h-4.6l-4.8-6.5-5.4 6.5H3.1l6.7-8-6.2-8.8Zm3 1.7 10.8 14h1.8L8.4 5.3H6.6Z" fill="currentColor"/></svg>
+                    <span>X</span>
+                </a>
+                <a href="https://www.linkedin.com/in/xiaoyan-chu-7b49632a4/" target="_blank" rel="noopener" title="LinkedIn">
+                    <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="3.2" stroke="currentColor" stroke-width="0" fill="none"/><path d="M4.6 9.1h3v10.4h-3z" fill="currentColor"/><circle cx="6.1" cy="5.9" r="1.7" fill="currentColor"/><path d="M10.6 9.1h2.9v1.5c.5-.9 1.6-1.8 3.3-1.8 2.5 0 3.6 1.6 3.6 4.4v6.3h-3v-5.8c0-1.5-.5-2.4-1.8-2.4-1.1 0-1.8.8-1.8 2.4v5.8h-3.2V9.1z" fill="currentColor"/></svg>
+                    <span>LinkedIn</span>
+                </a>
             </div>
+        </aside>
 
-            <div class="research-card">
-                <div class="research-card-header" onclick="toggleResearch('r4')">
-                    <div class="research-number">04</div>
-                    <div class="research-header-text">
-                        <div class="research-title-zh">学习科学视角下的人机协同</div>
-                        <div class="research-title-en lang-en lang-hidden">Reimagining Human-AI Collaboration through Learning Sciences</div>
+        <main class="content">
+
+            <!-- 个人介绍（核心数字由 data/content.js & stats.json 同步） -->
+            <section class="hero" id="about">
+                <canvas class="hero-net" aria-hidden="true"></canvas>
+                <div class="hero-content">
+                    <p class="hero-eyebrow">GenAI in Education · Learning Sciences</p>
+                    <p class="tagline">
+                        <span class="lang-zh">探索生成式AI如何重塑教育的未来</span>
+                        <span class="lang-en lang-hidden">Exploring how GenAI reshapes the future of education</span>
+                    </p>
+
+                    <div class="hero-keywords">
+                        <span><span class="lang-zh">人机协同学习</span><span class="lang-en lang-hidden">Human-AI Collaboration</span></span>
+                        <span><span class="lang-zh">高阶思维培养</span><span class="lang-en lang-hidden">Higher-Order Thinking</span></span>
+                        <span><span class="lang-zh">AI赋能教师教育</span><span class="lang-en lang-hidden">AI in Teacher Education</span></span>
+                        <span><span class="lang-zh">沉浸式学习环境</span><span class="lang-en lang-hidden">Immersive Learning</span></span>
+                        <span><span class="lang-zh">脑电与学习分析</span><span class="lang-en lang-hidden">EEG &amp; Learning Analytics</span></span>
                     </div>
-                    <div class="research-toggle" id="r4-toggle">▼</div>
+
+                    <p class="hero-bio lang-zh">
+                        楚肖燕博士毕业于<strong>浙江大学</strong>（QS 42）课程与学习科学系，曾获国家公派留学资格赴<strong>英国曼彻斯特大学</strong>（QS 34）联合培养，并获授卓越（Distinction）硕士学位。她的研究基于学习科学视角，聚焦<strong>人工智能赋能教与学、人机协同学习、沉浸式学习环境研究</strong>。在 <em>British Journal of Educational Technology</em>、<em>Journal of Science Education and Technology</em>、<em>Educational Technology Research and Development</em>、<em>Interactive Learning Environments</em>、<em>Educational Psychology</em>、《现代教育技术》、《现代远距离教育》等权威刊物及会议发表同行评审论文 <span data-stat="totalPublications">29</span> 篇，其中第一/通讯作者发表 CSSCI/SSCI/EI 论文 <span data-stat="firstAuthorCount">12</span> 篇。成果获人大复印资料全文转载、ESI高被引收录，英文成果被引 <span data-stat="citationsText">3530+</span> 次，H-index 为 <span data-stat="hIndex">10</span>；中文成果下载量逾 40200 次，被引量超过 580 次，连续两年入选“中国知网高被引学者 Top 5%”。
+                    </p>
+                    <p class="hero-bio lang-en lang-hidden">
+                        I am a PhD graduate from the Department of Curriculum and Learning Sciences at <strong>Zhejiang University</strong> (QS 42). I was a China Scholarship Council (CSC) visiting scholar at the <strong>University of Manchester</strong> (QS 34), where I also earned a master&rsquo;s degree with Distinction. Grounded in the learning sciences, my research focuses on <strong>AI-empowered teaching and learning, Human-AI collaborative learning, and immersive learning environments</strong>. I have published <span data-stat="totalPublications">29</span> peer-reviewed papers in venues including <em>British Journal of Educational Technology</em>, <em>Journal of Science Education and Technology</em>, <em>Educational Technology Research and Development</em>, <em>Interactive Learning Environments</em>, <em>Educational Psychology</em>, and leading Chinese journals, with <span data-stat="firstAuthorCount">12</span> SSCI/CSSCI/EI papers as first or corresponding author. My English publications have received <span data-stat="citationsText">3,530+</span> citations (H-index: <span data-stat="hIndex">10</span>), including an ESI Highly Cited Paper. Chinese works have been downloaded 40,200+ times with 580+ citations, and I have been listed among CNKI Highly Cited Scholars (Top 5%) for two consecutive years.
+                    </p>
+
+                    <div class="hero-actions">
+                        <!-- 简历按钮：上传 files/CV_XiaoyanChu.pdf 后，删掉下面这行里的 hidden 即可显示 -->
+                        <a class="btn" href="files/CV_XiaoyanChu.pdf" download hidden>
+                            <span class="lang-zh">下载简历</span>
+                            <span class="lang-en lang-hidden">Download CV</span>
+                        </a>
+                    </div>
+
+                    <div class="motto">
+                        <p class="motto-zh lang-zh">用教育给技术以温度，<br>用技术给教育以未来。</p>
+                        <p class="motto-en">Infusing technology with the warmth of education, <br>and imbuing education with the promise of tomorrow through technology.</p>
+                    </div>
                 </div>
-                <div class="research-card-body" id="r4">
-                    <div class="research-card-inner">
-                        <p class="research-desc-zh lang-zh">探索GenAI融入学习设计的新范式。将GenAI与沉浸式学习技术整合进<strong>翻转课堂</strong>，通过滞后序列分析与认知网络分析考察不同水平学习者的差异化效果；系统挖掘人机交互过程中学习者的<strong>行为序列</strong>与<strong>认知模式</strong>，为未来学习环境设计提供实证依据。</p>
-                        <p class="research-desc-en lang-en lang-hidden">Exploring new paradigms for integrating GenAI into learning design. Studies embed GenAI and immersive learning technologies into <strong>flipped classrooms</strong>, using lag sequential and epistemic network analysis to examine differentiated effects across learner levels; and systematically mine <strong>behavioral sequences</strong> and <strong>cognitive patterns</strong> in human-AI interaction to inform future learning environment design.</p>
-                        <div class="research-images">
-                            <img class="research-img" src="images/research/Topic4-1.png" alt="Human-AI Learning 1" onclick="openLightbox(this.src)">
-                            <img class="research-img" src="images/research/Topic4-2.png" alt="Human-AI Learning 2" onclick="openLightbox(this.src)" style="max-width:70%;margin:0 auto;">
+            </section>
+
+            <!-- 数据统计（自动同步 data/stats.json 与 data/content.js） -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" data-stat="citations">3530+</div>
+                        <div class="stat-label lang-zh">英文引用次数</div>
+                        <div class="stat-label lang-en lang-hidden">English Citations</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-stat="hIndex">10</div>
+                        <div class="stat-label">H-Index</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-stat="totalPublications">29</div>
+                        <div class="stat-label lang-zh">发表论文总数</div>
+                        <div class="stat-label lang-en lang-hidden">Total Publications</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-stat="cnkiBadge">Top 5%</div>
+                        <div class="stat-label lang-zh">CNKI高被引学者</div>
+                        <div class="stat-label lang-en lang-hidden">CNKI Highly Cited</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 最新动态（由 data/content.js 渲染） -->
+            <section class="news-section" id="news">
+                <h2 class="section-title">
+                    <span class="lang-zh">最新动态</span>
+                    <span class="lang-en lang-hidden">Latest News</span>
+                </h2>
+                <div class="news-list" id="news-list"></div>
+            </section>
+
+            <!-- 代表性论文（由 data/content.js 渲染） -->
+            <section class="pubs-section" id="publications">
+                <h2 class="section-title">
+                    <span class="lang-zh">代表性论文</span>
+                    <span class="lang-en lang-hidden">Selected Publications</span>
+                </h2>
+                <div id="publications-content"></div>
+            </section>
+
+            <!-- 方法 / 荣誉 / 学术服务（由 data/content.js 渲染） -->
+            <section class="more-section" id="skills">
+                <h2 class="section-title">
+                    <span class="lang-zh">方法 · 荣誉 · 学术服务</span>
+                    <span class="lang-en lang-hidden">Methods · Honors · Service</span>
+                </h2>
+                <div class="accordion">
+                    <div class="expandable-section">
+                        <button class="expandable-header" type="button" aria-expanded="false" onclick="toggleSection('skills-content')">
+                            <span class="expandable-title-group">
+                                <span class="expandable-title">
+                                    <span class="lang-zh">研究方法与技能</span>
+                                    <span class="lang-en lang-hidden">Research Methods &amp; Skills</span>
+                                </span>
+                                <span class="expandable-summary">
+                                    <span class="lang-zh">PLS-SEM · fsQCA · ENA / ONA · Python 脑电分析</span>
+                                    <span class="lang-en lang-hidden">PLS-SEM · fsQCA · ENA / ONA · Python EEG Analysis</span>
+                                </span>
+                            </span>
+                            <span class="expandable-icon" id="skills-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="expandable-content" id="skills-content">
+                            <div class="exp-wrap"><div class="exp-pad">
+                                <dl class="skill-list" id="skills-list"></dl>
+                            </div></div>
                         </div>
-                        <div class="research-papers">
-                            <a class="research-paper-link" href="https://link.springer.com/article/10.1007/s11423-024-10446-0" target="_blank">
-                                <span class="research-paper-icon">📄</span>
-                                <span>Chu et al. (2025) — GenAI + Flipped Classroom · <em>Educational Technology Research &amp; Development</em> · SSCI Q1</span>
-                            </a>
+                    </div>
+
+                    <div class="expandable-section">
+                        <button class="expandable-header" type="button" aria-expanded="false" onclick="toggleSection('honors-content')">
+                            <span class="expandable-title-group">
+                                <span class="expandable-title"><span class="lang-zh">荣誉与奖励</span><span class="lang-en lang-hidden">Honors and Awards</span></span>
+                                <span class="expandable-summary">
+                                    <span class="lang-zh">CSC 公派 · 国家奖学金（本/研） · 曼大 Distinction</span>
+                                    <span class="lang-en lang-hidden">CSC Scholarship · National Scholarships · UoM Distinction</span>
+                                </span>
+                            </span>
+                            <span class="expandable-icon" id="honors-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="expandable-content" id="honors-content">
+                            <div class="exp-wrap"><div class="exp-pad" id="honors-list"></div></div>
                         </div>
-                        <div class="research-tags">
-                            <span class="tag tag-published">🟢 SSCI Q1 · Published ×1</span>
-                            <span class="tag tag-published">🟢 CSSCI · Published ×N</span>
+                    </div>
+
+                    <!-- 默认展开学术服务，确保审稿/编委等高含金量信息直接可见 -->
+                    <div class="expandable-section">
+                        <button class="expandable-header" type="button" aria-expanded="true" onclick="toggleSection('service-content')">
+                            <span class="expandable-title-group">
+                                <span class="expandable-title"><span class="lang-zh">学术服务</span><span class="lang-en lang-hidden">Academic Service</span></span>
+                                <span class="expandable-summary">
+                                    <span class="lang-zh">IEEE TLT 编委 · 10+ SSCI/SCI Q1 期刊审稿人</span>
+                                    <span class="lang-en lang-hidden">IEEE TLT Junior AE · 10+ SSCI/SCI Q1 Reviewer</span>
+                                </span>
+                            </span>
+                            <span class="expandable-icon open" id="service-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="expandable-content open" id="service-content">
+                            <div class="exp-wrap"><div class="exp-pad" id="service-list"></div></div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <div class="research-card">
-                <div class="research-card-header" onclick="toggleResearch('r5')">
-                    <div class="research-number">05</div>
-                    <div class="research-header-text">
-                        <div class="research-title-zh">AI教育应用的系统性审视</div>
-                        <div class="research-title-en lang-en lang-hidden">A Systematic View of AI in Education</div>
+            <!-- 合作网络 -->
+            <section class="network-section" id="network">
+                <h2 class="section-title">
+                    <span class="lang-zh">国际合作网络</span>
+                    <span class="lang-en lang-hidden">International Collaboration Network</span>
+                </h2>
+                <div id="map"></div>
+                <div class="network-legend">
+                    <div class="legend-item"><div class="legend-dot primary"></div><span class="lang-zh">当前机构</span><span class="lang-en lang-hidden">Current Institution</span></div>
+                    <div class="legend-item"><div class="legend-dot partner"></div><span class="lang-zh">合作机构</span><span class="lang-en lang-hidden">Partner Institutions</span></div>
+                </div>
+
+                <div class="partners" id="partners-list"></div>
+            </section>
+
+            <!-- 推荐人（默认隐藏，需要时删掉 hidden） -->
+            <section class="references-section" id="references" hidden>
+                <h2 class="section-title">
+                    <span class="lang-zh">推荐人</span>
+                    <span class="lang-en lang-hidden">References</span>
+                </h2>
+                <div class="partners">
+                    <div class="partner-group">
+                        <ul class="partner-list" style="flex-direction:column;gap:.9rem;">
+                            <li style="width:100%;">
+                                <strong><span class="lang-zh">阚阅</span><span class="lang-en lang-hidden">Yue Kan</span></strong> —
+                                <span class="lang-zh">求是特聘教授，博士生导师，浙江大学教育学院院长 · 浙江大学</span>
+                                <span class="lang-en lang-hidden">Qiushi Distinguished Professor, Dean of the College of Education · Zhejiang University</span>
+                            </li>
+                            <li style="width:100%;">
+                                <strong>Alan C. K. Cheung</strong> —
+                                <span class="lang-zh">教授，博士生导师，香港中文大学教育学院院长 · 香港中文大学</span>
+                                <span class="lang-en lang-hidden">Professor, Dean of the Faculty of Education · The Chinese University of Hong Kong</span>
+                            </li>
+                            <li style="width:100%;">
+                                <strong><span class="lang-zh">董艳</span><span class="lang-en lang-hidden">Yan Dong</span></strong> —
+                                <span class="lang-zh">教授，博士生导师，北京师范大学科学教育研究院副院长 · 北京师范大学</span>
+                                <span class="lang-en lang-hidden">Professor, Vice Dean of the Institute of Science Education · Beijing Normal University</span>
+                            </li>
+                            <li style="width:100%;">
+                                <strong><span class="lang-zh">翟雪松</span><span class="lang-en lang-hidden">Xuesong Zhai</span></strong> —
+                                <span class="lang-zh">特聘研究员，博士生导师 · 浙江大学</span>
+                                <span class="lang-en lang-hidden">Distinguished Research Fellow · Zhejiang University</span>
+                            </li>
+                        </ul>
                     </div>
-                    <div class="research-toggle" id="r5-toggle">▼</div>
+                    <p style="margin-top:1.2rem;color:var(--text-light);font-size:.9rem;">
+                        <span class="lang-zh">推荐信及联系方式可根据需要提供。</span>
+                        <span class="lang-en lang-hidden">References and contact information are available upon request.</span>
+                    </p>
                 </div>
-                <div class="research-card-body" id="r5">
-                    <div class="research-card-inner">
-                        <p class="research-desc-zh lang-zh">从宏观与系统层面审视AI在教育领域的应用图景。<strong>基于Python文本分析，对世界一流高校生成式AI应用指南进行系统梳理</strong>；对2010–2020年AI教育应用研究进行系统综述，该成果已被认定为<strong>ESI高被引</strong>论文，引用超1200次。</p>
-                        <p class="research-desc-en lang-en lang-hidden">Examining the broader landscape of AI in education at a macro and systemic level. Studies include a Python-based text analysis of generative AI use guidelines from world-leading universities, and a systematic review of AI applications in education from 2010–2020 — recognized as an <strong>ESI Highly Cited Paper</strong> with over 1,200 citations.</p>
-                        <div class="research-images">
-                            <img class="research-img" src="images/research/Topic5-1.png" alt="AI in Education Review" onclick="openLightbox(this.src)" style="max-width:80%;margin:0 auto;">
-                        </div>
-                        <div class="research-papers">
-                            <a class="research-paper-link" href="files/Paper_CSSCI_modern_distance_education_2024.pdf" target="_blank">
-                                <span class="research-paper-icon">📄</span>
-                                <span>楚肖燕等 (2024) — 世界一流高校GenAI应用指南 · <em>现代远距离教育</em> · CSSCI</span>
-                            </a>
-                        </div>
-                        <div class="research-papers">
-                            <a class="research-paper-link" href="https://www.hindawi.com/journals/complexity/2021/8812542/" target="_blank">
-                                <span class="research-paper-icon">📄</span>
-                                <span>Zhai, Chu et al. (2021) — AI in Education Review · <em>Complexity</em> · 🏆 ESI Highly Cited</span>
-                            </a>
-                        </div>
-                        <div class="research-tags">
-                            <span class="tag tag-published">🟢 ESI Highly Cited · Published</span>
-                            <span class="tag tag-published">🟢 CSSCI · Published</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </section>
 
-            <!-- 👇 方向6 -->
-            <div class="research-card">
-                <div class="research-card-header" onclick="toggleResearch('r6')">
-                    <div class="research-number">06</div>
-                    <div class="research-header-text">
-                        <div class="research-title-zh">沉浸式学习环境建构</div>
-                        <div class="research-title-en lang-en lang-hidden">Immersive Learning Environment Design</div>
-                    </div>
-                    <div class="research-toggle" id="r6-toggle">▼</div>
-                </div>
-                <div class="research-card-body" id="r6">
-                    <div class="research-card-inner">
-                        <p class="research-desc-zh lang-zh">基于<strong>Unity 3D</strong>开发沉浸式学习环境，探索数字人交互设计对学习投入与效果的影响；研究沉浸式技术如何重构虚拟教学共同体，推动教育公平。<strong>具备完整的从环境开发到实证研究的全链路研究能力</strong>。</p>
-                        <p class="research-desc-en lang-en lang-hidden">Developing immersive learning environments based on <strong>Unity 3D</strong>, and exploring how digital human interaction design influences learner engagement and outcomes; investigating how immersive technologies reshape virtual learning communities to promote educational equity. Full pipeline capability from environment development to empirical research.</p>
-                        <div class="research-images">
-                            <img class="research-img" src="images/research/Topic6-1.png" alt="Immersive Learning Environment" onclick="openLightbox(this.src)" style="max-width:60%;margin:0 auto;">
-                        </div>
-                        <div class="research-papers">
-                            <a class="research-paper-link" href="https://ieeexplore.ieee.org/document/10123579" target="_blank">
-                                <span class="research-paper-icon">📄</span>
-                                <span>Zhai, Chu* et al. (2023) — Immersive Virtual Teaching Community · <em>IEEE Transactions on Learning Technologies</em> · SSCI Q1</span>
-                            </a>
-                        </div>
-                        <div class="research-tags">
-                            <span class="tag tag-published">🟢 SSCI Q1 · Published ×1 (IEEE)</span>
-                            <span class="tag tag-published">🟢 CSSCI · Published ×N</span>
-                            <span class="tag tag-published">🟢 软著 · 1项</span>
-                            <span class="tag tag-revision">🟠 专利受理中 · 1项</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- [EDIT-PUBLICATIONS] 代表性论文（Selected Publications） -->
-    <!-- 添加新论文：复制一个 content-item 放在最上面 -->
-    <div class="expandable-section" id="publications">
-        <div class="expandable-header" onclick="toggleSection('publications-content')">
-            <span class="expandable-title"><span class="lang-zh">📚 代表性论文</span><span class="lang-en lang-hidden">📚 Selected Publications</span></span>
-            <span class="expandable-icon" id="publications-icon">▼</span>
-        </div>
-        <div class="expandable-content" id="publications-content">
-            <div class="content-grid">
-
-                <div class="content-item">
-                    <a href="https://doi.org/10.1111/bjet.70089"
-                    target="_blank" rel="noopener noreferrer">
-                        <strong>Chu, X.,</strong> Dai, H., &amp; Zhai, X.* (2026).
-                        Many hands make light work? Individual and collaborative interaction with a GenAI-powered multi-agent system: Effects on learning performance and critical thinking.
-                        <em>British Journal of Educational Technology</em>, 1–25.
-                    </a>
-
-                    <a href="files/Papers/BJET_2026_Chu.pdf" target="_blank" rel="noopener noreferrer" class="pdf-link">[PDF]</a>
-
-                    <span style="color:var(--accent);font-weight:600;">
-                        SSCI JCR Q1 · IF 13 · 中科院一区TOP
-                    </span>
-
-                    <br>
-                </div>
-
-                <div class="content-item">
-                    <a href="https://doi.org/10.1007/s11423-025-10457-2"
-                    target="_blank" rel="noopener noreferrer">
-                        <strong>Chu, X.,</strong> Wang, M., Spector, J. M., Chen, N. S., Chai, C. S., Hwang, G. J., &amp; Zhai, X.* (2025).
-                        Enhancing the flipped classroom model with generative AI and immersive learning technologies: Insights from lag sequential and epistemic network analysis.
-                        <em>Educational Technology Research and Development</em>, 1–19.
-                    </a>
-
-                    <a href="files/Papers/ETRD_2025_Chu.pdf" target="_blank" rel="noopener noreferrer" class="pdf-link">[PDF]</a>
-
-                    <span style="color:var(--accent);font-weight:600;">
-                        SSCI JCR Q1 · 新锐一区TOP
-                    </span>
-
-                    <br>
-                    <span style="color:var(--text-light);font-size:0.88em;">
-                        📰 研究实践成果被《中国教育报》2025年2月刊报道
-                    </span>
-                </div>
-
-                <div class="content-item">
-                    <a href="https://www.tandfonline.com/doi/abs/10.1080/10494820.2025.2601294" target="_blank">
-                        <strong>Chu, X.,</strong> &amp; Li, Y. (2025).
-                        Interacting with a humanized dual-LLM agent: An exploratory study of individual and collaborative modes in language proficiency and critical thinking awareness.
-                        <em>Interactive Learning Environments</em>, 1–21.
-                        <span style="color:var(--accent);font-weight:600;"> SSCI JCR Q1 · 新锐二区 · Google Scholar EdTech Top3 Journal</span>
-                    </a>
-                </div>
-
-                <div class="content-item">
-                    <a href="https://www.sciencedirect.com/science/article/abs/pii/S0883035525002757" target="_blank">
-                        <strong>Chu, X.* (2025).</strong>
-                        More ICT, More Creativity? A fsQCA study on configurational pathways to students' creative thinking in PISA 2022.
-                        <em>International Journal of Educational Research</em>, 134, 102802.
-                        <span style="color:var(--accent);font-weight:600;"> SSCI JCR Q1 · 新锐二区TOP</span>
-                    </a>
-                </div>
-                
-                <div class="content-item">
-                    <a href="https://www.nature.com/articles/s41599-024-02987-6" target="_blank">
-                        Zhai, X., <strong>Chu, X.*,</strong> Wang, M., Tsai, C. C., Liang, J. C., &amp; Spector, J. M. (2024).
-                        A systematic review of Stimulated Recall (SR) in educational research from 2012 to 2022.
-                        <em>Humanities &amp; Social Sciences Communications</em>, 11(1), 1–14.
-                        <span style="color:var(--accent);font-weight:600;"> Nature人文社科子刊 · JCI人文社科排名第一 · A&amp;HCI · SSCI JCR Q1 · 新锐一区 · 中科院一区</span>
-                        <br><span style="color:var(--text-light);font-size:0.88em;"><span class="lang-zh">共同第一作者，通讯作者</span><span class="lang-en lang-hidden">Co-first author, Corresponding author</span></span>
-                    </a>
-                </div>
-
-                <div class="content-item">
-                    <a href="https://ieeexplore.ieee.org/abstract/document/10125040" target="_blank">
-                        Zhai, X., <strong>Chu, X.*,</strong> Chen, M., Shen, J., &amp; Lou, F. (2023).
-                        Can Edu-Metaverse Reshape Virtual Teaching Community (VTC) to Promote Educational Equity? An Exploratory Study.
-                        <em>IEEE Transactions on Learning Technologies</em>, 16(6), 1130–1140.
-                        <span style="color:var(--accent);font-weight:600;"> SSCI JCR Q1 · 新锐一区TOP</span>
-                        <br><span style="color:var(--text-light);font-size:0.88em;"><span class="lang-zh">共同第一作者，通讯作者 · 获浙江大学人文社科优秀成果一等奖</span><span class="lang-en lang-hidden">Co-first author, Corresponding author · ZJU Humanities &amp; Social Sciences Award 1st Prize</span></span>
-                    </a>
-                </div>
-
-                <div class="content-item">
-                    <a href="https://ieeexplore.ieee.org/abstract/document/9815893" target="_blank">
-                        Zhai, X., Sun, Y., Wang, M., Asmi, F., Cai, W., &amp;<strong> Chu, X.* </strong>(2022).
-                        Exploring the effect of virtual reality with haptics on educational research: A meta-analysis from 2010 to 2020.
-                        In <em>Proceedings of 2022 8th International Conference of the Immersive Learning Research Network (iLRN)</em> (pp. 1–7). IEEE.
-                        <span style="color:var(--accent);font-weight:600;"> EI · <span class="lang-zh">通讯作者</span><span class="lang-en lang-hidden">Corresponding author</span></span>
-                    </a>
-                </div>
-
-                <div class="content-item">
-                    <a href="https://www.hindawi.com/journals/complexity/2021/8812542/" target="_blank">
-                        Zhai, X., <strong>Chu, X.,</strong> Chai, C. S., Jong, M. S. Y., Istenic, A., Spector, M., &amp; Li, Y. (2021).
-                        A Review of Artificial Intelligence (AI) in Education from 2010 to 2020.
-                        <em>Complexity</em>, 2021.
-                        <span style="color:var(--accent);font-weight:600;"> SCI JCR Q2 · 🏆 ESI全球前1%高被引</span>
-                    </a>
-                </div>
-
-                <div class="content-item">
-                    <a href="https://www.jstor.org/stable/48647042" target="_blank">
-                        Zhai, X., <strong>Chu, X.,</strong> Meng, N., Wang, M., Spector, M., Tsai, C. C., &amp; Liu, H. (2022).
-                        The Effect of Multi-mode Stimuli of Feedforward and Eye Tracking on Metacognition—An Exploratory Study Using Digital Dictionaries.
-                        <em>Educational Technology &amp; Society</em>, 25(1), 213–227.
-                        <span style="color:var(--accent);font-weight:600;"> SSCI JCR Q1</span>
-                    </a>
-                </div>
-
-
-
-                <div class="content-item">
-                    <a href="files/Paper_CSSCI_modern_distance_education_2024.pdf" target="_blank">
-                        <span class="lang-zh"><strong>楚肖燕, </strong>沈书生, 王敏娟, 等. (2024).</span><span class="lang-en lang-hidden"><strong>Chu, X.,</strong> Shen, S., Wang, M., et al. (2024).</span>
-                        <span class="lang-zh">世界一流高校探索生成式人工智能应用规范的经验及对我国的启示——基于LDA主题模型分析的文本挖掘. <em>现代远距离教育</em>, (3), 38–47.</span>
-                        <span class="lang-en lang-hidden">Experience of world-class universities in exploring generative AI application norms and implications for China: A text mining based on LDA topic model analysis. <em>Modern Distance Education</em>, (3), 38–47.</span>
-                        <span style="color:var(--accent);font-weight:600;"> CSSCI · <span class="lang-zh">知网学术精要高下载论文</span><span class="lang-en lang-hidden">High-download paper on CNKI</span></span>
-                    </a>
-                </div>
-
-                <div class="content-item">
-                    <span class="lang-zh"><strong>楚肖燕, </strong> 李平, 李媛, 李世炜, 翟雪松. (录用待刊).</span><span class="lang-en lang-hidden"><strong>Chu, X.,</strong> Li, P., Li, Y., Li, S., &amp; Zhai, X. (Accepted).</span>
-                    <span class="lang-zh">多智能体支持有效人机协同学习的路径及循证研究——基于脑电分析及LDA文本挖掘的证据. <em>现代教育技术</em>.</span>
-                    <span class="lang-en lang-hidden">Pathways and evidence-based research on effective human-AI collaborative learning supported by multi-agent systems: Evidence from EEG analysis and LDA text mining. <em>Modern Educational Technology</em>.</span>
-                    <span style="color:var(--accent);font-weight:600;"> CSSCI · <span class="lang-zh">录用待刊</span><span class="lang-en lang-hidden">Accepted</span></span>
-                </div>
-
-                <div class="content-item">
-                    <strong><span class="lang-zh">楚肖燕. (2025).</span><span class="lang-en lang-hidden">Chu, X. (2025).</span></strong>
-                    <span class="lang-zh">技术加速时代新质人才培养的主体性危机诊断与纾解. <em>教学与管理</em>, (5), 8–13.</span>
-                    <span class="lang-en lang-hidden">Diagnosing and resolving the subjectivity crisis in cultivating innovative talents in the era of technological acceleration. <em>Teaching and Management</em>, (5), 8–13.</span>
-                    <span style="color:var(--accent);font-weight:600;"> <span class="lang-zh">北大核心</span><span class="lang-en lang-hidden">PKU Core Journal</span></span>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-
-   <!-- [EDIT-SKILLS] 研究方法与技能 -->
-<div class="expandable-section" id="skills">
-    <div class="expandable-header" onclick="toggleSection('skills-content')">
-        <span class="expandable-title">
-            <span class="lang-zh">🔬 研究方法与技能</span>
-            <span class="lang-en lang-hidden">🔬 Research Methods &amp; Skills</span>
-        </span>
-        <span class="expandable-icon" id="skills-icon">▼</span>
-    </div>
-
-    <div class="expandable-content" id="skills-content">
-        <div class="skills-grid">
-
-            <div class="skill-card">
-                <div class="skill-title">
-                    <span class="lang-zh">统计建模与实验分析</span>
-                    <span class="lang-en lang-hidden">Statistical Modeling &amp; Experimental Analysis</span>
-                </div>
-                <div class="skill-tags">
-                    <span class="lang-zh">准实验设计与统计检验</span>
-                    <span class="lang-en lang-hidden">Quasi-Experimental Design &amp; Statistical Tests</span>
-                    
-                    <span class="lang-zh">重复测量与协方差分析 (RM-ANOVA/ANCOVA)</span>
-                    <span class="lang-en lang-hidden">Repeated Measures ANOVA &amp; ANCOVA</span>
-                    
-                    <span class="lang-zh">结构方程模型 (PLS-SEM)</span>
-                    <span class="lang-en lang-hidden">PLS-SEM</span>
-                    
-                    <span class="lang-zh">模糊集定性比较分析 (fsQCA)</span>
-                    <span class="lang-en lang-hidden">fsQCA</span>
-                    
-                    <span class="lang-zh">元分析 (Meta-analysis)</span>
-                    <span class="lang-en lang-hidden">Meta-analysis</span>
-                    
-                    <span class="lang-zh">系统性文献综述</span>
-                    <span class="lang-en lang-hidden">Systematic Literature Review</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <div class="skill-title">
-                    <span class="lang-zh">序列与网络分析</span>
-                    <span class="lang-en lang-hidden">Sequence &amp; Network Analysis</span>
-                </div>
-                <div class="skill-tags">
-                    <span class="lang-zh">滞后序列分析 (LSA)</span>
-                    <span class="lang-en lang-hidden">Lag Sequential Analysis (LSA)</span>
-                    
-                    <span class="lang-zh">认知网络分析 (ENA)</span>
-                    <span class="lang-en lang-hidden">Epistemic Network Analysis (ENA)</span>
-                    
-                    <span class="lang-zh">有序网络分析 (ONA)</span>
-                    <span class="lang-en lang-hidden">Ordered Network Analysis (ONA)</span>
-                    
-                    <span class="lang-zh">隐马尔可夫模型分析 (HMM)</span>
-                    <span class="lang-en lang-hidden">Hidden Markov Model (HMM)</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <div class="skill-title">
-                    <span class="lang-zh">多模态与智能分析</span>
-                    <span class="lang-en lang-hidden">Multimodal &amp; Intelligent Analysis</span>
-                </div>
-                <div class="skill-tags">
-                    <span class="lang-zh">基于 Python 的脑电分析</span>
-                    <span class="lang-en lang-hidden">Python-based EEG Analysis</span>
-                    
-                    <span class="lang-zh">机器学习</span>
-                    <span class="lang-en lang-hidden">Machine Learning</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <div class="skill-title">
-                    <span class="lang-zh">编程与软件开发</span>
-                    <span class="lang-en lang-hidden">Programming &amp; Development</span>
-                </div>
-                <div class="skill-tags">
-                    <span>Python</span>
-                    <span>C#</span>
-                    <span>C</span>
-                    <span>Unity 3D</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <div class="skill-title">
-                    <span class="lang-zh">数据分析与可视化</span>
-                    <span class="lang-en lang-hidden">Data Analysis &amp; Visualization</span>
-                </div>
-                <div class="skill-tags">
-                    <span>SPSS</span>
-                    <span>R</span>
-                    <span>SmartPLS</span>
-                    <span>NVivo</span>
-                    <span>Origin</span>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-
-    <!-- [EDIT-HONORS] 荣誉奖励 -->
-    <!-- 添加新荣誉：复制一个 content-item，放在对应级别下方 -->
-    <div class="expandable-section">
-        <div class="expandable-header" onclick="toggleSection('honors-content')">
-            <span class="expandable-title"><span class="lang-zh">🏆 荣誉与奖励</span><span class="lang-en lang-hidden">🏆 Honors and Awards</span></span>
-            <span class="expandable-icon" id="honors-icon">▼</span>
-        </div>
-        <div class="expandable-content" id="honors-content">
-            <div class="content-grid">
-                <!-- 国家级 -->
-                <div class="content-item" style="background:var(--bg);border-left:3px solid var(--primary);font-weight:600;color:var(--primary);">
-                    <span class="lang-zh">🇨🇳 国家级</span><span class="lang-en lang-hidden">🇨🇳 National</span>
-                </div>
-                <div class="content-item"><strong>2023.05</strong> - <span class="lang-zh">国家留学基金委公派留学奖学金</span><span class="lang-en lang-hidden">China Scholarship Council Government Scholarship</span></div>
-                <div class="content-item"><strong>2022.10</strong> - <span class="lang-zh">研究生国家奖学金</span><span class="lang-en lang-hidden">National Scholarship for Graduate Students</span></div>
-                <div class="content-item"><strong>2019.10</strong> - <span class="lang-zh">本科生国家奖学金</span><span class="lang-en lang-hidden">National Scholarship for Undergraduates</span></div>
-                <!-- 省级 -->
-                <div class="content-item" style="background:var(--bg);border-left:3px solid var(--primary);font-weight:600;color:var(--primary);">
-                    <span class="lang-zh">🏛️ 省级</span><span class="lang-en lang-hidden">🏛️ Provincial</span>
-                </div>
-                <div class="content-item"><strong>2021.06</strong> - <span class="lang-zh">江苏省优秀毕业生</span><span class="lang-en lang-hidden">Outstanding Graduate of Jiangsu Province</span></div>
-                <div class="content-item"><strong>2020.12</strong> - <span class="lang-zh">江苏省师范生教学基本功大赛一等奖</span><span class="lang-en lang-hidden">1st Prize, Jiangsu Provincial Teaching Skills Competition for Normal Students</span></div>
-                <div class="content-item"><strong>2020.05</strong> - <span class="lang-zh">江苏省三好学生</span><span class="lang-en lang-hidden">Outstanding Student of Jiangsu Province</span></div>
-                <div class="content-item"><strong>2018.06</strong> - <span class="lang-zh">江苏高校学生境外学习政府奖学金</span><span class="lang-en lang-hidden">Jiangsu Government Scholarship for Overseas Study</span></div>
-                <!-- 校级 -->
-                <div class="content-item" style="background:var(--bg);border-left:3px solid var(--primary);font-weight:600;color:var(--primary);">
-                    <span class="lang-zh">🎓 校级</span><span class="lang-en lang-hidden">🎓 University</span>
-                </div>
-                <div class="content-item"><strong>2025.11</strong> - <span class="lang-zh">浙江大学五好研究生 · 优秀研究生（4次）· 优秀研究生干部（2次）</span><span class="lang-en lang-hidden">ZJU Five-Good Graduate Student · Outstanding Graduate Student (×4) · Outstanding Graduate Student Leader (×2)</span></div>
-                <div class="content-item"><strong>2024.11</strong> - <span class="lang-zh">曼彻斯特大学优秀毕业生（Distinction）</span><span class="lang-en lang-hidden">Distinction, University of Manchester</span></div>
-                <div class="content-item"><strong>2024.11</strong> - <span class="lang-zh">曼彻斯特大学院长成就奖（Dean's Award for Achievement）</span><span class="lang-en lang-hidden">Dean's Award for Achievement, University of Manchester</span></div>
-                <div class="content-item"><strong>2024.06</strong> - <span class="lang-zh">曼彻斯特大学海外交流奖学金</span><span class="lang-en lang-hidden">University of Manchester Overseas Exchange Scholarship</span></div>
-                <div class="content-item"><strong>2024.01</strong> - <span class="lang-zh">浙江大学第九届学生人文社会科学研究优秀成果一等奖（<strong>全院1名</strong>）</span><span class="lang-en lang-hidden">1st Prize, ZJU 9th Humanities &amp; Social Sciences Research Awards (<strong>1st in School</strong>)</span></div>
-                <div class="content-item"><strong>2021.05</strong> - <span class="lang-zh">南京师范大学大学生年度人物（<strong>全校Top 1‰</strong>）· 毕业生之星</span><span class="lang-en lang-hidden">NNU Student of the Year (<strong>Top 1‰ campus-wide</strong>) · Outstanding Graduate</span></div>
-                <div class="content-item"><strong>2020.11</strong> - <span class="lang-zh">南京师范大学优秀学生奖学金一等奖（5次）</span><span class="lang-en lang-hidden">NNU 1st-Class Outstanding Student Scholarship (×5)</span></div>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- [EDIT-SERVICE] 学术服务 -->
-    <div class="expandable-section">
-        <div class="expandable-header" onclick="toggleSection('service-content')">
-            <span class="expandable-title"><span class="lang-zh">🌟 学术服务</span><span class="lang-en lang-hidden">🌟 Academic Service</span></span>
-            <span class="expandable-icon" id="service-icon">▼</span>
-        </div>
-        <div class="expandable-content" id="service-content">
-            <div class="content-grid">
-                <div class="content-item">
-                    <strong><span class="lang-zh">编委</span><span class="lang-en lang-hidden">Editorial Board</span></strong> — IEEE Transactions on Learning Technologies (Junior Associate Editor, Guest Editor)
-                </div>
-                <div class="content-item">
-                    <strong><span class="lang-zh">审稿人（10余本SSCI/SCI Q1期刊）</span><span class="lang-en lang-hidden">Reviewer (10+ SSCI/SCI Q1 Journals)</span></strong><br>
-                    Artificial Intelligence Review · Humanities &amp; Social Sciences Communications · IEEE Transactions on Learning Technologies · Educational Technology &amp; Society · Teaching and Teacher Education · Interactive Learning Environments · Knowledge Management &amp; E-Learning · Complex &amp; Intelligent Systems · <span class="lang-zh">等</span><span class="lang-en lang-hidden">and others</span>
-                </div>
-                <div class="content-item">
-                    <strong><span class="lang-zh">会议</span><span class="lang-en lang-hidden">Conference</span></strong> — IEEE iLRN 2023 PC Member · IEEE TALE 2021 Reviewer
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- 合作网络 -->
-    <section class="network-section" id="network">
-        <h2 class="section-title">
-            <span class="lang-zh">国际合作网络</span>
-            <span class="lang-en lang-hidden">International Collaboration Network</span>
-        </h2>
-        <div id="map"></div>
-        <!-- [EDIT-INSTITUTIONS] 机构列表（地图坐标在页面底部JS） -->
-        <div style="max-width:1000px;margin:2rem auto;padding:2rem;background:white;border-radius:15px;border:1px solid var(--border);">
-            <h3 style="font-size:1.3rem;color:var(--primary);margin-bottom:1.5rem;font-family:'Playfair Display',serif;">
-                <span class="lang-zh">合作机构</span><span class="lang-en lang-hidden">Partner Institutions</span>
-            </h3>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;">
-                <div style="padding:0.8rem 1rem;background:var(--bg);border-radius:8px;border-left:3px solid var(--accent);">
-                    <strong style="color:var(--accent);">🏛️ <span class="lang-zh">浙江大学</span><span class="lang-en lang-hidden">Zhejiang University</span></strong>
-                </div>
-                <div style="padding:0.8rem 1rem;background:var(--bg);border-radius:8px;">🏛️ <span class="lang-zh">剑桥大学</span><span class="lang-en lang-hidden">University of Cambridge</span></div>
-                <div style="padding:0.8rem 1rem;background:var(--bg);border-radius:8px;">🏛️ <span class="lang-zh">曼彻斯特大学</span><span class="lang-en lang-hidden">University of Manchester</span></div>
-                <div style="padding:0.8rem 1rem;background:var(--bg);border-radius:8px;">🏛️ <span class="lang-zh">伦敦大学学院</span><span class="lang-en lang-hidden">University College London</span></div>
-                <div style="padding:0.8rem 1rem;background:var(--bg);border-radius:8px;">🏛️ <span class="lang-zh">佛罗里达湾岸大学</span><span class="lang-en lang-hidden">Florida Gulf Coast University</span></div>
-                <div style="padding:0.8rem 1rem;background:var(--bg);border-radius:8px;">🏛️ <span class="lang-zh">香港中文大学</span><span class="lang-en lang-hidden">The Chinese University of Hong Kong</span></div>
-                <div style="padding:0.8rem 1rem;background:var(--bg);border-radius:8px;">🏛️ <span class="lang-zh">香港教育大学</span><span class="lang-en lang-hidden">The Education University of Hong Kong</span></div>
-                <div style="padding:0.8rem 1rem;background:var(--bg);border-radius:8px;">🏛️ <span class="lang-zh">北京大学</span><span class="lang-en lang-hidden">Peking University</span></div>
-                <div style="padding:0.8rem 1rem;background:var(--bg);border-radius:8px;">🏛️ <span class="lang-zh">上海交通大学</span><span class="lang-en lang-hidden">Shanghai Jiao Tong University</span></div>
-                <div style="padding:0.8rem 1rem;background:var(--bg);border-radius:8px;">🏛️ <span class="lang-zh">北京师范大学</span><span class="lang-en lang-hidden">Beijing Normal University</span></div>
-                <div style="padding:0.8rem 1rem;background:var(--bg);border-radius:8px;">🏛️ <span class="lang-zh">南京师范大学</span><span class="lang-en lang-hidden">Nanjing Normal University</span></div>
-                <div style="padding:0.8rem 1rem;background:var(--bg);border-radius:8px;">🌐 <span class="lang-zh">联合国教科文高等教育创新中心</span><span class="lang-en lang-hidden">UNESCO-ICHEI</span></div>
-                <div style="padding:0.8rem 1rem;background:var(--bg);border-radius:8px;">🏢 <span class="lang-zh">科大讯飞</span><span class="lang-en lang-hidden">iFLYTEK</span></div>
-            </div>
-        </div>
-        <div class="network-legend">
-            <div class="legend-item"><div class="legend-dot primary"></div><span class="lang-zh">当前机构</span><span class="lang-en lang-hidden">Current Institution</span></div>
-            <div class="legend-item"><div class="legend-dot partner"></div><span class="lang-zh">合作机构</span><span class="lang-en lang-hidden">Partner Institutions</span></div>
-        </div>
-    </section>
-
-
-    <!-- [EDIT-REFERENCES] 推荐人 -->
-    <section class="references-section" id="references" style="display: none;">
-        <h2 class="section-title">
-            <span class="lang-zh">推荐人</span>
-            <span class="lang-en lang-hidden">References</span>
-        </h2>
-        <div class="references-card">
-
-            <div class="references-grid">
-                <div class="reference-item">
-                    <div class="reference-name">
-                        <span class="lang-zh">阚阅</span><span class="lang-en lang-hidden">Yue Kan</span>
-                    </div>
-                    <div class="reference-role">
-                        <span class="lang-zh">求是特聘教授，博士生导师，浙江大学教育学院院长</span>
-                        <span class="lang-en lang-hidden">Qiushi Distinguished Professor, Dean of the College of Education</span>
-                    </div>
-                    <div class="reference-institution">
-                        <span class="lang-zh">浙江大学</span><span class="lang-en lang-hidden">Zhejiang University</span>
-                    </div>
-                </div>
-                <div class="reference-item">
-                    <div class="reference-name">Alan C. K. Cheung</div>
-                    <div class="reference-role">
-                        <span class="lang-zh">教授，博士生导师，香港中文大学教育学院院长</span>
-                        <span class="lang-en lang-hidden">Professor, Dean of the Faculty of Education</span>
-                    </div>
-                    <div class="reference-institution">
-                        <span class="lang-zh">香港中文大学</span><span class="lang-en lang-hidden">The Chinese University of Hong Kong</span>
-                    </div>
-                </div>
-                <div class="reference-item">
-                    <div class="reference-name">
-                        <span class="lang-zh">董艳</span><span class="lang-en lang-hidden">Yan Dong</span>
-                    </div>
-                    <div class="reference-role">
-                        <span class="lang-zh">教授，博士生导师，北京师范大学科学教育研究院副院长</span>
-                        <span class="lang-en lang-hidden">Professor, Vice Dean of the Institute of Science Education</span>
-                    </div>
-                    <div class="reference-institution">
-                        <span class="lang-zh">北京师范大学</span><span class="lang-en lang-hidden">Beijing Normal University</span>
-                    </div>
-                </div>
-                <div class="reference-item">
-                    <div class="reference-name">
-                        <span class="lang-zh">翟雪松</span><span class="lang-en lang-hidden">Xuesong Zhai</span>
-                    </div>
-                    <div class="reference-role">
-                        <span class="lang-zh">特聘研究员，博士生导师</span>
-                        <span class="lang-en lang-hidden">Distinguished Research Fellow</span>
-                    </div>
-                    <div class="reference-institution">
-                        <span class="lang-zh">浙江大学</span><span class="lang-en lang-hidden">Zhejiang University</span>
-                    </div>
-                </div>
-            </div>
-            <p class="references-note">
-                <span class="lang-zh">推荐信及联系方式可根据需要提供。</span>
-                <span class="lang-en lang-hidden">References and contact information are available upon request.</span>
-            </p>
-        </div>
-    </section>
+        </main>
+    </div><!-- /.layout -->
 
     <footer>
-        <p>&copy; 2026 Xiaoyan Chu | PhD Candidate at Zhejiang University</p>
-        <p style="margin-top:0.5rem;font-size:0.85rem;">College of Education, Zhejiang University | Hangzhou, China</p>
+        <p>&copy; 2026 Xiaoyan Chu | PhD, Zhejiang University</p>
+        <p>College of Education, Zhejiang University | Hangzhou, China</p>
     </footer>
 
     <script>
@@ -782,6 +355,7 @@
             if (e.key === 'Escape') closeLightbox();
         });
     </script>
+    <script src="data/content.js"></script>
     <script src="js/main.js"></script>
     <script src="js/map.js"></script>
 </body>
