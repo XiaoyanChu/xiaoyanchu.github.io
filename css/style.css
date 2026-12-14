@@ -22,11 +22,18 @@
        浅色底、描边、徽章等其余颜色会自动跟着变，地图标记颜色也会同步。
        备选·南京大学「南大紫」：
          --primary: #4b2e6b;  --primary-light: #66458a;
-         --accent:  #7b4fa3;  --accent-light:  #9568bb;                */
-    --primary: #0b3a75;
+         --accent:  #7b4fa3;  --accent-light:  #9568bb;  
+       浙大蓝：
+       --primary: #0b3a75;
     --primary-light: #1a5aa6;
     --accent: #1257a8;
     --accent-light: #3b82cf;
+   */
+    --primary: #4b2e6b;
+    --primary-light: #66458a;
+    --accent:  #7b4fa3;
+    --accent-light:  #9568bb;  
+
 
     /* 由主题色派生 */
     --accent-soft: color-mix(in srgb, var(--accent) 8%, #fff);
