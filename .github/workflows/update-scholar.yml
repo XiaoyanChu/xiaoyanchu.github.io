@@ -2,7 +2,7 @@ name: Update Google Scholar Stats
 
 on:
   schedule:
-    # 每周一 UTC 02:00 自动更新一次
+    # Runs at 22:23, only on Sunday 自动更新一次
     - cron: '23 22 * * 0'
   workflow_dispatch:
 
