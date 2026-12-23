@@ -9,10 +9,10 @@
 
 const SITE_DATA = {
     stats: {
-        citations: "3530+",
+        citations: 3637,
         hIndex: 10,
         totalPublications: 29,
-        firstAuthorCount: 12,
+        firstAuthorCount: 11,
         cnkiBadge: "Top 5%"
     },
 
@@ -34,8 +34,8 @@ const SITE_DATA = {
         {
             date: "2025.01",
             text: {
-                zh: "入选浙江大学博士生\"求是新星计划\"培养项目<strong>（全院3名）</strong>",
-                en: "Selected for the Qiushi Rising Star Training Program for PhD Students, Zhejiang University"
+                zh: "入选浙江大学博士生“求是新星计划”培养项目<strong>（全院3名）</strong>",
+                en: "Selected for Zhejiang University's doctoral development program for promising PhD students (Qiushi Xinxing)"
             }
         }
     ],
@@ -48,9 +48,9 @@ const SITE_DATA = {
             authors: "<strong>Chu, X.</strong>, Dai, H., &amp; Zhai, X.*",
             venue: "<em>British Journal of Educational Technology</em>, 1–25.",
             badges: [
-                { text: "SSCI JCR Q1", type: "q1" },
-                { text: "IF 13", type: "hot" },
-                { text: "中科院一区TOP", type: "cas" }
+                { text: "SSCI", type: "ssci" }, { text: "JCR Q1", type: "q1" },
+                { text: "IF 13", type: "if" },
+                { text: "中科院一区TOP", type: "ranking" }
             ],
             pdf: "files/papers/SSCI_2026_BJET.pdf"
         },
@@ -61,8 +61,8 @@ const SITE_DATA = {
             authors: "<strong>Chu, X.</strong>, &amp; Dai, H.",
             venue: "<em>Educational Psychology</em>, 1&ndash;21.",
             badges: [
-                { text: "SSCI JCR Q1", type: "q1" },
-                { text: "中科院二区", type: "cas" }
+                { text: "SSCI", type: "ssci" }, { text: "JCR Q1", type: "q1" },
+                { text: "中科院二区", type: "ranking" }
             ],
             pdf: "files/papers/SSCI_2026_EDUPSY.pdf"
         },
@@ -73,8 +73,8 @@ const SITE_DATA = {
             authors: "<strong>Chu, X.*</strong>",
             venue: "<em>Journal of Science Education and Technology</em>.",
             badges: [
-                { text: "SSCI JCR Q1", type: "q1" },
-                { text: "中科院二区", type: "cas" }
+                { text: "SSCI", type: "ssci" }, { text: "JCR Q1", type: "q1" },
+                { text: "中科院二区", type: "ranking" }
             ],
             pdf: "files/papers/SSCI_2026_JOST.pdf"
         },
@@ -92,7 +92,7 @@ const SITE_DATA = {
                 zh: "<em>现代教育技术</em>, 36(8), 75–85.",
                 en: "<em>Modern Educational Technology</em>, 36(8), 75–85."
             },
-            badges: [{ text: "CSSCI", type: "cn" }],
+            badges: [{ text: "CSSCI", type: "cssci" }],
             pdf: "files/papers/CSSCI_2026_morden_educational_technology.pdf"
         },
         {
@@ -102,8 +102,8 @@ const SITE_DATA = {
             authors: "<strong>Chu, X.*</strong>",
             venue: "<em>International Journal of Educational Research</em>, 134, 102802.",
             badges: [
-                { text: "SSCI JCR Q1", type: "q1" },
-                { text: "新锐二区TOP", type: "cas" }
+                { text: "SSCI", type: "ssci" }, { text: "JCR Q1", type: "q1" },
+                { text: "新锐二区TOP", type: "ranking" }
             ],
             pdf: "files/papers/SSCI_2025_IJER.pdf"
         },
@@ -114,8 +114,8 @@ const SITE_DATA = {
             authors: "<strong>Chu, X.</strong>, Wang, M., Spector, J. M., Chen, N. S., Chai, C. S., Hwang, G. J., &amp; Zhai, X.*",
             venue: "<em>Educational Technology Research and Development</em>, 1–19.",
             badges: [
-                { text: "SSCI JCR Q1", type: "q1" },
-                { text: "新锐一区TOP", type: "cas" }
+                { text: "SSCI", type: "ssci" }, { text: "JCR Q1", type: "q1" },
+                { text: "新锐一区TOP", type: "ranking" }
             ],
             pdf: "files/papers/SSCI_2025_ETRD.pdf",
             note: {
@@ -130,8 +130,8 @@ const SITE_DATA = {
             authors: "<strong>Chu, X.</strong>, &amp; Li, Y.",
             venue: "<em>Interactive Learning Environments</em>, 1–21.",
             badges: [
-                { text: "SSCI JCR Q1", type: "q1" },
-                { text: "新锐二区", type: "cas" },
+                { text: "SSCI", type: "ssci" }, { text: "JCR Q1", type: "q1" },
+                { text: "新锐二区", type: "ranking" },
                 { text: "Google Scholar EdTech Top3 Journal", type: "hot" }
             ],
             pdf: "files/papers/SSCI_2025_ILE.pdf"
@@ -152,7 +152,7 @@ const SITE_DATA = {
                 en: "<em>Modern Distance Education</em>, (3), 38&ndash;47."
             },
             badges: [
-                { text: "CSSCI", type: "cn" },
+                { text: "CSSCI", type: "cssci" },
                 { text: { zh: "知网学术精要高下载论文", en: "High-download paper on CNKI" }, type: "hot" },
                 { text: { zh: "知网高影响力文章", en: "CNKI High-Impact Paper" }, type: "hot" }
             ],
@@ -184,8 +184,8 @@ const SITE_DATA = {
             venue: "<em>Humanities &amp; Social Sciences Communications</em>, 11(1), 1&ndash;14.",
             badges: [
                 { text: "Nature人文社科子刊", type: "hot" },
-                { text: "A&amp;HCI &middot; SSCI JCR Q1", type: "q1" },
-                { text: "中科院一区", type: "cas" }
+                { text: "A&amp;HCI", type: "cas" }, { text: "SSCI", type: "ssci" }, { text: "JCR Q1", type: "q1" },
+                { text: "中科院一区", type: "ranking" }
             ],
             note: {
                 zh: "共同第一作者，通讯作者",
@@ -200,8 +200,8 @@ const SITE_DATA = {
             authors: "Zhai, X., <strong>Chu, X.*</strong>, Chen, M., Shen, J., &amp; Lou, F.",
             venue: "<em>IEEE Transactions on Learning Technologies</em>, 16(6), 1130&ndash;1140.",
             badges: [
-                { text: "SSCI JCR Q1", type: "q1" },
-                { text: "新锐一区TOP", type: "cas" }
+                { text: "SSCI", type: "ssci" }, { text: "JCR Q1", type: "q1" },
+                { text: "新锐一区TOP", type: "ranking" }
             ],
             note: {
                 zh: "共同第一作者，通讯作者 &middot; 获浙江大学人文社科优秀成果一等奖",
@@ -216,7 +216,7 @@ const SITE_DATA = {
             authors: "Zhai, X., Sun, Y., Wang, M., Asmi, F., Cai, W., &amp; <strong>Chu, X.*</strong>",
             venue: "<em>Proceedings of 2022 8th iLRN Conference</em> (pp. 1&ndash;7). IEEE.",
             badges: [
-                { text: "EI", type: "q1" },
+                { text: "EI", type: "cas" },
                 { text: { zh: "通讯作者", en: "Corresponding author" }, type: "cn" }
             ]
         },
@@ -227,7 +227,7 @@ const SITE_DATA = {
             url: "https://www.jstor.org/stable/48647042",
             authors: "Zhai, X., <strong>Chu, X.</strong>, Meng, N., Wang, M., Spector, M., Tsai, C. C., &amp; Liu, H.",
             venue: "<em>Educational Technology &amp; Society</em>, 25(1), 213&ndash;227.",
-            badges: [{ text: "SSCI JCR Q1", type: "q1" }]
+            badges: [{ text: "SSCI", type: "ssci" }, { text: "JCR Q1", type: "q1" }]
         },
         {
             year: 2021,
@@ -237,8 +237,8 @@ const SITE_DATA = {
             authors: "Zhai, X., <strong>Chu, X.</strong>, Chai, C. S., Jong, M. S. Y., Istenic, A., Spector, M., &amp; Li, Y.",
             venue: "<em>Complexity</em>, 2021.",
             badges: [
-                { text: "SCI JCR Q2", type: "q1" },
-                { text: "ESI全球前1%高被引", type: "hot" }
+                { text: "SCI", type: "cas" }, { text: "JCR Q2", type: "q2" },
+                { text: { zh: "ESI全球前1%高被引", en: "ESI Highly Cited (Top 1%)" }, type: "esi" }
             ]
         }
     ],
@@ -326,7 +326,7 @@ const SITE_DATA = {
         {
             group: { zh: "当前机构", en: "Current" },
             isCurrent: true,
-            items: [{ zh: "浙江大学", en: "Zhejiang University" }]
+            items: [{ zh: "南京大学", en: "Nanjing University" }]
         },
         {
             group: { zh: "海外", en: "International" },
@@ -340,6 +340,7 @@ const SITE_DATA = {
         {
             group: { zh: "国内与港澳", en: "Mainland China &amp; Hong Kong" },
             items: [
+                { zh: "浙江大学", en: "Zhejiang University" },
                 { zh: "香港中文大学", en: "The Chinese University of Hong Kong" },
                 { zh: "香港教育大学", en: "The Education University of Hong Kong" },
                 { zh: "北京大学", en: "Peking University" },

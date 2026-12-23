@@ -265,6 +265,9 @@ button { font-family: inherit; }
 }
 .hero-bio { color: var(--text-dim); line-height: 1.88; font-size: 0.96rem; }
 .hero-bio strong { color: var(--text); font-weight: 600; }
+.hero-bio.lang-zh em { font-style: italic; }
+.hero-bio:not(.lang-hidden) + .hero-bio:not(.lang-hidden) { margin-top: 0.9rem; }
+.sidebar-affil { color: var(--primary); font-weight: 600; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.4rem; }
 .motto {
     margin-top: 1.8rem;
@@ -368,10 +371,15 @@ button { font-family: inherit; }
     line-height: 1.6;
     white-space: nowrap;
 }
-.badge-q1   { background: #f3f6f4; color: #2b5c4d; border-color: #d6e2dc; }
-.badge-cas  { background: var(--bg); color: var(--text-dim); border-color: var(--border-strong); }
-.badge-hot  { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 28%, #fff); font-weight: 600; }
-.badge-cn   { background: #f3f0e8; color: #5c5546; border-color: #e4decf; }
+/* Muted, opaque badge colors preserve legibility in either color scheme. */
+.badge-ssci { background: #f2edf6; color: #604d71; border-color: #e1d6e9; }
+.badge-q1 { background: #e8ddef; color: #4b2e6b; border-color: #cbb9da; font-weight: 650; }
+.badge-q2 { background: #f0edf2; color: #62596b; border-color: #ded9e2; }
+.badge-if { background: #f5edde; color: #765b31; border-color: #e8dac1; }
+.badge-ranking { background: #ebf0eb; color: #496453; border-color: #d3dfd5; }
+.badge-cssci { background: #eaf0f4; color: #405f73; border-color: #d2dfe7; }
+.badge-esi { background: #f5e9cf; color: #74531e; border-color: #e5d4ad; font-weight: 600; }
+.badge-cas, .badge-hot, .badge-cn { background: #f1efe9; color: #59564f; border-color: #dfdbd2; }
 
 /* ---------- 6. 最新动态 ---------- */
 .news-item {
